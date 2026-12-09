@@ -92,3 +92,35 @@ with open("evidencia/inventario.txt", "w", encoding="utf-8") as f:
     f.write(f"Fechas duplicadas: {duplicados}\n")
     f.write(f"Fechas faltantes: {len(fechas_faltantes)}\n")
     f.write(f"Dimensión de Hum_In: {recorte[variable].shape}\n")
+    
+    
+# Reproduccion completa del examen
+
+import subprocess
+import sys
+
+raiz = Path(__file__).resolve().parent
+
+scripts = [
+    "src/parte_a.py",
+    "src/parte_b.py",
+    "src/medir_flujo.py",
+    "src/parte_c.py"
+    "src/parte_d.py",
+    "src/medir_export.py"
+]
+
+for script in scripts:
+
+    print(f"\nEjecutando: {script}", flush=True)
+
+    subprocess.run(
+        [sys.executable, script],
+        cwd=raiz,
+        check=True
+    )
+
+    print(f"Completado: {script}", flush=True)
+
+print("\nREPRODUCCION COMPLETA")
+print("Todas las figuras y animaciones fueron generadas.")
