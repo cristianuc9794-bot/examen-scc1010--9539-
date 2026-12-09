@@ -105,7 +105,7 @@ scripts = [
     "src/parte_a.py",
     "src/parte_b.py",
     "src/medir_flujo.py",
-    "src/parte_c.py"
+    "src/parte_c.py",
     "src/parte_d.py",
     "src/medir_export.py"
 ]
