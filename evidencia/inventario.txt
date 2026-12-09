@@ -1,0 +1,17 @@
+INVENTARIO DE DATOS - HYDRONEXUS
+Archivo: datos/All_Data(1).csv
+Tamaño en bytes: 5356707
+Variable analizada: Hum_In
+Unidad de medición: %
+Fecha inicial: 2020-09-01
+Fecha final excluyente: 2020-10-01
+Dimensiones originales: (85989, 7)
+Dimensiones del recorte: (8640, 7)
+Valor mínimo: 11.0 %
+Valor máximo: 89.0 %
+Valores faltantes: 0
+Porcentaje de faltantes: 0.00 %
+Registros esperados: 8640
+Fechas duplicadas: 0
+Fechas faltantes: 0
+Dimensión de Hum_In: (8640,)
