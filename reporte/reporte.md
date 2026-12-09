@@ -83,17 +83,27 @@ La figura decidida muestra que durante septiembre de 2020 la humedad relativa in
 
 # B. 3D, transformación y luz
 
-# Superficie y cámara
+# B1. Superficie y cámara
 
-Se representó la humedad relativa interior mediante una superficie tridimensional, utilizando una elevación de 50° y un azimut de 30°. La vista opuesta se generó con un azimut de 210°.
+Representé la humedad relativa interior mediante una superficie tridimensional, utilizando una elevación de 50° y un azimut de 30°, de acuerdo con los parámetros de mi tarjeta 8.
 
-Inicialmente se aplicó una exageración vertical de 20 veces, pero la superficie resultó demasiado estrecha y difícil de interpretar. Por esta razón, decidí utilizar una proporción visual de 1.5:1.2:0.8 y una proyección ortográfica, conservando los valores originales de humedad.
+Inicialmente apliqué una exageración vertical de 20 veces, pero la superficie resultó demasiado estrecha y difícil de interpretar. Por esta razón, decidí utilizar una proporción visual de 1.5:1.2:0.8 y una proyección ortográfica, conservando los valores originales de humedad.
 
-La rejilla contiene 288 filas y 30 columnas, con un total de 8,640 mediciones, sin necesidad de interpolación.
+La rejilla contiene 288 filas y 30 columnas, con un total de 8,640 mediciones, por lo que no fue necesario realizar una interpolación.
 
-# Transformación
+**Evidencia:** `salidas/B_superficie.png`.
 
-El punto P se obtuvo del valor máximo de humedad relativa:
+# B2. Lo que oculta cada vista
+
+Generé una segunda gráfica con un azimut de 210°, manteniendo la elevación de 50°. Al cambiar la posición de la cámara, pude observar los datos desde diferentes perspectivas.
+
+El punto con mayor humedad fue de 89 %, registrado el día 7 de septiembre a las 06:15 horas, con las coordenadas (7, 6.25). Sin embargo, no logré identificar con exactitud qué punto quedaba oculto entre las dos vistas.
+
+**Evidencias:** `salidas/B_superficie.png` y `salidas/B_vista_opuesta.png`.
+
+# B3. Transformación
+
+Obtuve el punto P a partir del valor máximo de humedad relativa:
 
 - Día: 7 de septiembre de 2020.
 - Hora: 06:15 h.
@@ -101,23 +111,33 @@ El punto P se obtuvo del valor máximo de humedad relativa:
 - Coordenadas: P = (7, 6.25).
 - Índice: [75, 6].
 
-Se aplicó una rotación de 90° alrededor de P, seguida de un escalamiento de 0.5 respecto al origen en ambos ejes.
+Realicé una rotación de 90° alrededor de P, seguida de un escalamiento de 0.5 respecto al origen en ambos ejes.
+
+La matriz de transformación obtenida fue:
+
+```
+    | 0    -0.5    6.625 |
+T = | 0.5   0     -0.375 |
+    | 0     0      1     |
+```
 
 | Punto | Original | Cálculo manual | NumPy |
 |---|---|---|---|
 | Inicial | (1, 0) | (6.625, 0.125) | (6.625, 0.125) |
 | Final | (30, 23.9167) | (-5.3333, 14.625) | (-5.33333333, 14.625) |
 
-La diferencia máxima fue de 0.00003333, ocasionada por el redondeo del cálculo manual. Los resultados son equivalentes con la precisión utilizada.
+Al comparar los resultados que obtuve a mano con los de NumPy, encontré una diferencia máxima de 0.00003333, ocasionada por el redondeo de los decimales. Los resultados fueron prácticamente iguales.
 
 Evidencias: `evidencia/hoja2.jpg` y `salidas/B_transformacion.png`.
 
-# Iluminación
+# B4. Luz que confunde
 
-Se generaron dos representaciones del relieve utilizando la misma paleta magma y el mismo rango de humedad.
+Para la iluminación utilicé un azimut de 315° y posteriormente lo cambié a 135°, manteniendo una altura de 30° en ambas gráficas.
 
-La primera utiliza un azimut de iluminación de 315° y la segunda de 135°, ambas con una altura de 30°.
+El cambio de iluminación puede hacer que las partes altas y bajas del relieve se interpreten de manera diferente, aunque los datos sean los mismos. Mantuve la paleta magma y la misma escala de humedad para poder comparar ambas imágenes.
 
-No se agregó una componente de brillo especular. El sombreado modifica la luminosidad aparente, pero no los valores originales de humedad.
+Me faltó identificar las coordenadas exactas donde ocurre este efecto.
 
-Evidencias: `B_luz_tarjeta.png` y `B_luz_opuesta.png`.
+**Brillo especular:** decidí no utilizar una componente de brillo especular, ya que los reflejos podrían dificultar la interpretación de los colores y generar confusión al observar los valores de humedad.
+
+**Evidencias:** `salidas/B_luz_tarjeta.png` y `salidas/B_luz_opuesta.png`.
