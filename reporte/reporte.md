@@ -312,6 +312,35 @@ Evidencia: `salidas/A_por_defecto.png` y commit `751cbd4`.
 
 Las horas registradas corresponden a las fechas y horas de los commits del repositorio Git.
 
+## Reproducibilidad
+
+Realicé una prueba de reproducibilidad desde una copia del repositorio descargada de GitHub, correspondiente al commit `bfc89ee`.
+
+Verifiqué las dependencias establecidas en `requirements.txt` y ejecuté el comando `python reproducir.py`.
+
+El programa generó correctamente el inventario, las figuras, las superficies tridimensionales, el diagrama Sankey y las animaciones de las partes A a D.
+
+Las últimas diez líneas de la ejecución fueron:
+
+```
+Bytes: 967656
+Cuadros: 141
+Duracion esperada: 9.4
+Duracion real: 9.4
+Cuadro analizado: 70
+Colores: 20322
+Tiempo exportacion: 0.4845453999878373
+Completado: src/medir_export.py
+
+REPRODUCCION COMPLETA
+Todas las figuras y animaciones fueron generadas.
+```
+
+Comprobé que los valores de humedad, las cantidades de registros, el número de cuadros y el tamaño de las animaciones coincidieron con los resultados originales.
+
+Los tiempos de exportación variaron entre las ejecuciones. También observé una diferencia en el tamaño del CSV, posiblemente relacionada con la conversión de saltos de línea de Git en Windows, sin cambios en los conteos ni en los resultados analizados.
+
+
 ## Declaración de autoría 
 Declaro que hice este examen durante su ventana de tiempo, sin asistentes de IA ni ayuda de otras 
 personas, sin reutilizar mis tareas ni el artículo de mi equipo, y que puedo explicar cada línea de 
