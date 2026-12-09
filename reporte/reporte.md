@@ -79,3 +79,45 @@ Por lo tanto, la letra más pequeña en la figura decidida cumple con el requisi
 # Respuesta de la figura decidida a la pregunta
 
 La figura decidida muestra que durante septiembre de 2020 la humedad relativa interior del invernadero fue mayor en la mañana, alcanzando un promedio máximo de **80.06 % a las 07:00 h**, y menor en la tarde, con un promedio mínimo de **20.62 % a las 15:00 h**.
+
+
+# B. 3D, transformación y luz
+
+# Superficie y cámara
+
+Se representó la humedad relativa interior mediante una superficie tridimensional, utilizando una elevación de 50° y un azimut de 30°. La vista opuesta se generó con un azimut de 210°.
+
+Inicialmente se aplicó una exageración vertical de 20 veces, pero la superficie resultó demasiado estrecha y difícil de interpretar. Por esta razón, decidí utilizar una proporción visual de 1.5:1.2:0.8 y una proyección ortográfica, conservando los valores originales de humedad.
+
+La rejilla contiene 288 filas y 30 columnas, con un total de 8,640 mediciones, sin necesidad de interpolación.
+
+# Transformación
+
+El punto P se obtuvo del valor máximo de humedad relativa:
+
+- Día: 7 de septiembre de 2020.
+- Hora: 06:15 h.
+- Humedad máxima: 89 %.
+- Coordenadas: P = (7, 6.25).
+- Índice: [75, 6].
+
+Se aplicó una rotación de 90° alrededor de P, seguida de un escalamiento de 0.5 respecto al origen en ambos ejes.
+
+| Punto | Original | Cálculo manual | NumPy |
+|---|---|---|---|
+| Inicial | (1, 0) | (6.625, 0.125) | (6.625, 0.125) |
+| Final | (30, 23.9167) | (-5.3333, 14.625) | (-5.33333333, 14.625) |
+
+La diferencia máxima fue de 0.00003333, ocasionada por el redondeo del cálculo manual. Los resultados son equivalentes con la precisión utilizada.
+
+Evidencias: `evidencia/hoja2.jpg` y `salidas/B_transformacion.png`.
+
+# Iluminación
+
+Se generaron dos representaciones del relieve utilizando la misma paleta magma y el mismo rango de humedad.
+
+La primera utiliza un azimut de iluminación de 315° y la segunda de 135°, ambas con una altura de 30°.
+
+No se agregó una componente de brillo especular. El sombreado modifica la luminosidad aparente, pero no los valores originales de humedad.
+
+Evidencias: `B_luz_tarjeta.png` y `B_luz_opuesta.png`.
